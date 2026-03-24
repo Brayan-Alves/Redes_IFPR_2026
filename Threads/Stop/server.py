@@ -12,6 +12,8 @@ NOME = ["", ""]
 
 semaforo = threading.Semaphore(0)
 
+semaforo_jogadas = [threading.Semaphore(0), threading.Semaphore(1)]
+
 semaforo.acquire()
 def rodar_stop(conn, addr, tid):
     global CEP
@@ -27,6 +29,8 @@ def rodar_stop(conn, addr, tid):
 
         conn.sendall("Nome: ".encode())
         resposta = conn.recv(1024).decode("")
+        NOME[tid] = resposta
+
         NOME[tid] = resposta
 
     
@@ -53,6 +57,12 @@ def iniciar_servidor():
 
         semaforo.release()
         semaforo.release()
+
+        for sem_i in semaforo_jogadas:
+            sem_1.acquire()
+
+        print(CEP)
+        print(NOME)
         
         t1.join()
         t2.join()
