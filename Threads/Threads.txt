@@ -1,0 +1,1 @@
+usado para executar um sub programa simultaneamente ao código
